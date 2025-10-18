@@ -1,0 +1,207 @@
+{
+	"info": {
+		"_postman_id": "f9g8h7i6-j5k4-3l2m-1n0o-p9q8r7s6t5u4",
+		"name": "taller-trabajo-grado-sync",
+		"description": "Colección para probar comunicación SÍNCRONA con Feign Client - Submission y Notification",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34023764"
+	},
+	"item": [
+		{
+			"name": "Submission - Registrar Anteproyecto (Sync)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Sistema de Gestión Académica con IA\",\n    \"estudianteEmail\": \"juan.perez@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe.sistemas@unicauca.edu.co\",\n    \"tutor1Email\": \"tutor1@unicauca.edu.co\",\n    \"tutor2Email\": \"tutor2@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto"]
+				},
+				"description": "Registra un anteproyecto y llama SÍNCRONAMENTE a Notification vía Feign Client"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Registrar Anteproyecto 2 (Sync)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Aplicación Móvil para Turismo en Popayán\",\n    \"estudianteEmail\": \"maria.lopez@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe.sistemas@unicauca.edu.co\",\n    \"tutor1Email\": \"carlos.martinez@unicauca.edu.co\",\n    \"tutor2Email\": \"ana.rodriguez@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto"]
+				},
+				"description": "Segundo ejemplo de registro síncrono"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Obtener Anteproyecto por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto", "1"]
+				},
+				"description": "Consulta un anteproyecto por su ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Error sin título",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"estudianteEmail\": \"test@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto"]
+				},
+				"description": "Validación: debe retornar error 400 por falta de título"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Error sin jefe departamento",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Proyecto sin jefe\",\n    \"estudianteEmail\": \"test@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto"]
+				},
+				"description": "Validación: debe retornar error 400 por falta de email del jefe de departamento"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Test con Notification Caída",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Test Resiliencia - Notification DOWN\",\n    \"estudianteEmail\": \"test@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe@unicauca.edu.co\",\n    \"tutor1Email\": \"tutor1@unicauca.edu.co\",\n    \"tutor2Email\": \"tutor2@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/submission/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "submission", "anteproyecto"]
+				},
+				"description": "Para probar: Detén Notification (puerto 8081) y ejecuta esta petición. Debe fallar con error de conexión, demostrando el acoplamiento fuerte del escenario síncrono."
+			},
+			"response": []
+		},
+		{
+			"name": "Notification - Enviar Notificación Directa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"idAnteproyecto\": \"999\",\n    \"titulo\": \"Prueba Manual Directa\",\n    \"jefeDepartamentoEmail\": \"jefe.manual@unicauca.edu.co\",\n    \"estudianteEmail\": \"estudiante.manual@unicauca.edu.co\",\n    \"tutor1Email\": \"tutor1.manual@unicauca.edu.co\",\n    \"tutor2Email\": \"tutor2.manual@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/notificaciones/anteproyecto",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["api", "notificaciones", "anteproyecto"]
+				},
+				"description": "Llama directamente al endpoint REST de Notification sin pasar por Submission"
+			},
+			"response": []
+		}
+	]
+}

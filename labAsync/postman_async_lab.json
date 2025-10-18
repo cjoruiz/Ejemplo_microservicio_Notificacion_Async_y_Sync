@@ -1,0 +1,249 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+		"name": "taller-trabajo-grado-async",
+		"description": "Colección para probar comunicación asíncrona con RabbitMQ - Submission y Notification",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "34023764"
+	},
+	"item": [
+		{
+			"name": "Submission - Registrar Anteproyecto (Async)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Sistema de Gestión Académica con IA\",\n    \"estudianteEmail\": \"juan.perez@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe.sistemas@unicauca.edu.co\",\n    \"tutor1Email\": \"tutor1@unicauca.edu.co\",\n    \"tutor2Email\": \"tutor2@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto"
+					]
+				},
+				"description": "Registra un anteproyecto y publica mensaje en RabbitMQ de forma asíncrona"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Registrar Anteproyecto 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Aplicación Móvil para Turismo en Popayán\",\n    \"estudianteEmail\": \"maria.lopez@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe.sistemas@unicauca.edu.co\",\n    \"tutor1Email\": \"carlos.martinez@unicauca.edu.co\",\n    \"tutor2Email\": \"ana.rodriguez@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto"
+					]
+				},
+				"description": "Otro ejemplo de registro de anteproyecto"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Registrar Anteproyecto 3",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Blockchain para Trazabilidad de Café\",\n    \"estudianteEmail\": \"pedro.gomez@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe.sistemas@unicauca.edu.co\",\n    \"tutor1Email\": \"luis.perez@unicauca.edu.co\",\n    \"tutor2Email\": \"sofia.garcia@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto"
+					]
+				},
+				"description": "Tercer ejemplo de registro"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Obtener Anteproyecto por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto/1",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto",
+						"1"
+					]
+				},
+				"description": "Obtiene un anteproyecto específico por su ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Notification - Enviar Notificación Síncrona",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"idAnteproyecto\": \"1\",\n    \"titulo\": \"Test Manual de Notificación\",\n    \"jefeDepartamentoEmail\": \"jefe.test@unicauca.edu.co\",\n    \"estudianteEmail\": \"estudiante.test@unicauca.edu.co\",\n    \"tutor1Email\": \"tutor1.test@unicauca.edu.co\",\n    \"tutor2Email\": \"tutor2.test@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8081/api/notificaciones/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"notificaciones",
+						"anteproyecto"
+					]
+				},
+				"description": "Endpoint REST para enviar notificación de forma síncrona (Escenario 2)"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Error sin título",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"estudianteEmail\": \"test@unicauca.edu.co\",\n    \"jefeDepartamentoEmail\": \"jefe@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto"
+					]
+				},
+				"description": "Prueba de validación - debe retornar error por falta de título"
+			},
+			"response": []
+		},
+		{
+			"name": "Submission - Error sin jefe departamento",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"titulo\": \"Proyecto sin jefe\",\n    \"estudianteEmail\": \"test@unicauca.edu.co\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/submission/anteproyecto",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"submission",
+						"anteproyecto"
+					]
+				},
+				"description": "Prueba de validación - debe retornar error por falta de email del jefe"
+			},
+			"response": []
+		}
+	]
+}
